@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iPhones | Dr Celulares</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  
+  <style>
+    :root {
+      --azul: #0033cc;
+      --azul-escuro: #002299;
+    }
+    
+    body {
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 30%, #16213e 60%, #0f3460 100%);
+      min-height: 100vh;
+    }
+
+    /* EFEITO PARALLAX */
+    .parallax-banner {
+      position: relative;
+      height: 70vh;
+      min-height: 500px;
+      overflow: hidden;
+      background-color: #000;
+    }
+
+    .parallax-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 140%; /* 140% para ter espaço para o movimento */
+      background-image: url('assets/banner-iphone-preto.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      will-change: transform;
+      transform: translateY(0);
+    }
+
+    .parallax-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.4) 0%,
+        rgba(0, 0, 0, 0.1) 50%,
+        rgba(10, 10, 10, 0.95) 100%
+      );
+    }
+
+    .parallax-content {
+      position: relative;
+      z-index: 10;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 2rem;
+    }
+
+    .parallax-title {
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, #ffffff 0%, #0066ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: none;
+      letter-spacing: -2px;
+      margin-bottom: 1rem;
+    }
+
+    .parallax-subtitle {
+      font-size: clamp(1rem, 2vw, 1.5rem);
+      color: rgba(255, 255, 255, 0.7);
+      font-weight: 300;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: bounce 2s infinite;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 2rem;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+      40% { transform: translateX(-50%) translateY(-20px); }
+      60% { transform: translateX(-50%) translateY(-10px); }
+    }
+
+    .product-card {
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(30, 30, 40, 0.9), rgba(20, 20, 30, 0.95));
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    
+    .product-card:hover {
+      transform: translateY(-18px) scale(1.04);
+      box-shadow: 0 35px 70px -15px rgba(0, 51, 204, 0.3);
+      border-color: rgba(0, 51, 204, 0.3);
+    }
+
+    .product-card img {
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .product-card:hover img {
+      transform: scale(1.12);
+    }
+
+    .glass-header {
+      background: rgba(10, 10, 15, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .btn-gradient {
+      background: linear-gradient(135deg, #0033cc 0%, #0066ff 100%);
+      transition: all 0.3s ease;
+    }
+
+    .btn-gradient:hover {
+      background: linear-gradient(135deg, #002299 0%, #0055dd 100%);
+      box-shadow: 0 10px 30px rgba(0, 51, 204, 0.3);
+    }
+
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-title {
+      background: linear-gradient(135deg, #ffffff 0%, #0066ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .price-tag {
+      background: linear-gradient(135deg, #0033cc 0%, #0066ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .card-image-bg {
+      background: linear-gradient(135deg, rgba(0, 51, 204, 0.05) 0%, rgba(0, 102, 255, 0.02) 100%);
+    }
+  </style>
+</head>
+<body class="font-sans text-gray-100 scroll-smooth">
+
+  <!-- HEADER -->
+  <header class="glass-header sticky top-0 z-50 shadow-lg transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <img src="assets/logo.png" alt="Dr Celulares" class="w-12 h-12 object-contain">
+        <div>
+          <h1 class="text-2xl font-bold text-white">Dr Celulares</h1>
+          <p class="text-xs text-blue-400 -mt-1">Linha iPhone Completa</p>
+        </div>
+      </div>
+      
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+        <a href="index.html" class="hover:text-white transition flex items-center gap-2">
+          <i class="fa-solid fa-arrow-left"></i> Voltar
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-4">
+        <a href="https://wa.me/5583999999999" target="_blank"
+           class="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-2xl text-sm font-semibold flex items-center gap-2 transition shadow-lg shadow-green-500/20">
+          <i class="fa-brands fa-whatsapp"></i> WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- BANNER PARALLAX -->
+  <section class="parallax-banner">
+    <div class="parallax-bg" id="parallaxBg"></div>
+    <div class="parallax-overlay"></div>
+    <div class="parallax-content">
+      <h1 class="parallax-title">iPhone</h1>
+      <p class="parallax-subtitle">Escolha o seu poder</p>
+    </div>
+    <div class="scroll-indicator">
+      <i class="fa-solid fa-chevron-down"></i>
+    </div>
+  </section>
+
+  <!-- SEÇÃO IPHONES -->
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-5xl md:text-6xl font-bold section-title animate-on-scroll">Todos os iPhones</h2>
+        <p class="text-gray-400 mt-4 text-lg animate-on-scroll">Escolha o seu com garantia e parcelamento</p>
+        <div class="w-24 h-1 bg-gradient-to-r from-[#0033cc] to-[#0066ff] mx-auto mt-6 rounded-full"></div>
+      </div>
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-8">
+
+        <!-- iPhone 15 Pro -->
+        <div class="product-card animate-on-scroll rounded-3xl overflow-hidden flex flex-col">
+          <div class="h-64 card-image-bg flex items-center justify-center p-6">
+            <img src="assets/iphone-15-pro.png" alt="iPhone 15 Pro" class="w-full h-full object-contain">
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <div class="flex-1">
+              <span class="inline-block bg-red-500/20 text-red-400 text-xs font-bold px-3 py-1 rounded-full mb-3">MAIS VENDIDO</span>
+              <h3 class="font-semibold text-xl text-white">iPhone 15 Pro</h3>
+              <p class="text-gray-400 text-sm mt-1">128GB • Titânio</p>
+              <p class="text-3xl font-bold mt-4 price-tag">R$ 4.299</p>
+              <p class="text-gray-500 text-xs mt-2">ou 12x de R$ 358,25</p>
+            </div>
+            <button class="mt-6 w-full btn-gradient text-white py-3.5 rounded-2xl font-semibold">
+              Comprar Agora
+            </button>
+          </div>
+        </div>
+
+        <!-- iPhone 16 Pro Max -->
+        <div class="product-card animate-on-scroll rounded-3xl overflow-hidden flex flex-col">
+          <div class="h-64 card-image-bg flex items-center justify-center p-6">
+            <img src="assets/iphone-16-pro-max.png" alt="iPhone 16 Pro Max" class="w-full h-full object-contain">
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <div class="flex-1">
+              <span class="inline-block bg-blue-500/20 text-blue-400 text-xs font-bold px-3 py-1 rounded-full mb-3">LANÇAMENTO</span>
+              <h3 class="font-semibold text-xl text-white">iPhone 16 Pro Max</h3>
+              <p class="text-gray-400 text-sm mt-1">256GB • Desert Titanium</p>
+              <p class="text-3xl font-bold mt-4 price-tag">R$ 7.999</p>
+              <p class="text-gray-500 text-xs mt-2">ou 12x de R$ 666,58</p>
+            </div>
+            <button class="mt-6 w-full btn-gradient text-white py-3.5 rounded-2xl font-semibold">
+              Comprar Agora
+            </button>
+          </div>
+        </div>
+
+        <!-- iPhone 17 -->
+        <div class="product-card animate-on-scroll rounded-3xl overflow-hidden flex flex-col">
+          <div class="h-64 card-image-bg flex items-center justify-center p-6">
+            <img src="assets/iphone-17.png" alt="iPhone 17" class="w-full h-full object-contain">
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <div class="flex-1">
+              <span class="inline-block bg-purple-500/20 text-purple-400 text-xs font-bold px-3 py-1 rounded-full mb-3">NOVO</span>
+              <h3 class="font-semibold text-xl text-white">iPhone 17</h3>
+              <p class="text-gray-400 text-sm mt-1">128GB • Novo</p>
+              <p class="text-3xl font-bold mt-4 price-tag">R$ 5.499</p>
+              <p class="text-gray-500 text-xs mt-2">ou 12x de R$ 458,25</p>
+            </div>
+            <button class="mt-6 w-full btn-gradient text-white py-3.5 rounded-2xl font-semibold">
+              Comprar Agora
+            </button>
+          </div>
+        </div>
+
+        <!-- iPhone 17 Pro Max -->
+        <div class="product-card animate-on-scroll rounded-3xl overflow-hidden flex flex-col">
+          <div class="h-64 card-image-bg flex items-center justify-center p-6">
+            <img src="assets/iphone-17-pro-max.png" alt="iPhone 17 Pro Max" class="w-full h-full object-contain">
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <div class="flex-1">
+              <span class="inline-block bg-purple-500/20 text-purple-400 text-xs font-bold px-3 py-1 rounded-full mb-3">PREMIUM</span>
+              <h3 class="font-semibold text-xl text-white">iPhone 17 Pro Max</h3>
+              <p class="text-gray-400 text-sm mt-1">512GB • Titanium</p>
+              <p class="text-3xl font-bold mt-4 price-tag">R$ 9.299</p>
+              <p class="text-gray-500 text-xs mt-2">ou 12x de R$ 774,92</p>
+            </div>
+            <button class="mt-6 w-full btn-gradient text-white py-3.5 rounded-2xl font-semibold">
+              Comprar Agora
+            </button>
+          </div>
+        </div>
+
+        <!-- iPhone 17e -->
+        <div class="product-card animate-on-scroll rounded-3xl overflow-hidden flex flex-col">
+          <div class="h-64 card-image-bg flex items-center justify-center p-6">
+            <img src="assets/iphone-17e.png" alt="iPhone 17e" class="w-full h-full object-contain">
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <div class="flex-1">
+              <span class="inline-block bg-green-500/20 text-green-400 text-xs font-bold px-3 py-1 rounded-full mb-3">ECONÔMICO</span>
+              <h3 class="font-semibold text-xl text-white">iPhone 17e</h3>
+              <p class="text-gray-400 text-sm mt-1">128GB • Versão Econômica</p>
+              <p class="text-3xl font-bold mt-4 price-tag">R$ 3.899</p>
+              <p class="text-gray-500 text-xs mt-2">ou 12x de R$ 324,92</p>
+            </div>
+            <button class="mt-6 w-full btn-gradient text-white py-3.5 rounded-2xl font-semibold">
+              Comprar Agora
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFÍCIOS -->
+  <section class="py-16 border-t border-gray-800/50">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+        <div class="animate-on-scroll p-8 rounded-3xl bg-white/5 backdrop-blur-sm border border-white/5">
+          <i class="fa-solid fa-shield-halved text-4xl text-blue-400 mb-4"></i>
+          <h3 class="text-xl font-bold text-white mb-2">Garantia de 90 Dias</h3>
+          <p class="text-gray-400">Todos os iPhones com garantia completa</p>
+        </div>
+        <div class="animate-on-scroll p-8 rounded-3xl bg-white/5 backdrop-blur-sm border border-white/5">
+          <i class="fa-solid fa-credit-card text-4xl text-blue-400 mb-4"></i>
+          <h3 class="text-xl font-bold text-white mb-2">Parcele em 12x</h3>
+          <p class="text-gray-400">No cartão de crédito sem juros</p>
+        </div>
+        <div class="animate-on-scroll p-8 rounded-3xl bg-white/5 backdrop-blur-sm border border-white/5">
+          <i class="fa-solid fa-truck-fast text-4xl text-blue-400 mb-4"></i>
+          <h3 class="text-xl font-bold text-white mb-2">Entrega Rápida</h3>
+          <p class="text-gray-400">Envio imediato para todo Brasil</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-black/30 border-t border-gray-800/50 py-12">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      <div class="flex justify-center items-center gap-3 mb-6">
+        <img src="assets/logo.png" alt="Dr Celulares" class="w-12 h-12 object-contain">
+        <p class="text-3xl font-bold text-white">Dr Celulares</p>
+      </div>
+      <p class="text-lg text-gray-400">📍 Sousa - PB</p>
+      <p class="mt-2 text-gray-500">Atendimento Rápido • Garantia Real</p>
+      <p class="mt-8 text-sm text-gray-600">© 2026 Dr Celulares - Todos os direitos reservados</p>
+    </div>
+  </footer>
+
+  <script>
+    // EFEITO PARALLAX
+    const parallaxBg = document.getElementById('parallaxBg');
+    let ticking = false;
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const scrolled = window.pageYOffset;
+          // A velocidade do parallax (0.5 = metade da velocidade do scroll)
+          parallaxBg.style.transform = `translateY(${scrolled * 0.5}px)`;
+          ticking = false;
+        });
+        ticking = true;
+      }
+    });
+
+    // Animações ao rolar
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

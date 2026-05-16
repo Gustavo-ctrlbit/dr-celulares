@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dr Celulares | Consertos e Vendas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  
+  <style>
+    :root {
+      --azul: #0033cc;
+      --azul-escuro: #002299;
+    }
+    
+    .product-card {
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow: hidden;
+    }
+    
+    .product-card:hover {
+      transform: translateY(-18px) scale(1.04);
+      box-shadow: 0 35px 70px -15px rgb(0 51 204 / 0.25);
+    }
+
+    .product-card img {
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .product-card:hover img {
+      transform: scale(1.12);
+    }
+
+    .carousel-slide {
+      transition: opacity 900ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .banner-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .overlay-text {
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85);
+    }
+
+    .glass-header {
+      background: rgba(0, 51, 204, 0.95);
+      backdrop-filter: blur(12px);
+    }
+
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="font-sans bg-zinc-50 text-gray-900 scroll-smooth">
+
+  <!-- HEADER -->
+  <header class="glass-header text-white border-b sticky top-0 z-50 shadow-md transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <img src="assets/logo.png" alt="Dr Celulares Logo" class="w-12 h-12 object-contain">
+        <div>
+          <h1 class="text-2xl font-bold tracking-tight">Dr Celulares</h1>
+          <p class="text-xs text-blue-200 -mt-1">Consertos • Vendas • Acessórios</p>
+        </div>
+      </div>
+      
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <a href="iphones.html" class="hover:text-white/80 transition">iPhones</a>
+        <a href="#" class="hover:text-white/80 transition">Xiaomi</a>
+        <a href="#" class="hover:text-white/80 transition">Consertos</a>
+        <a href="#" class="hover:text-white/80 transition">Acessórios</a>
+      </nav>
+
+      <div class="flex items-center gap-4">
+        <a href="https://wa.me/5583999999999" target="_blank"
+           class="bg-white text-[#0033cc] hover:bg-gray-100 px-6 py-3 rounded-2xl text-sm font-semibold flex items-center gap-2 transition">
+          <i class="fa-brands fa-whatsapp"></i> WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- CARROSSEL -->
+  <section class="relative h-[70vh] md:h-[80vh] lg:h-screen overflow-hidden">
+    <div id="carousel" class="relative h-full">
+      <!-- Slide 1 - Banner Principal -->
+      <div class="carousel-slide absolute inset-0 flex items-center opacity-100 bg-black">
+        <img src="assets/banner-principal.jpg" alt="Banner Principal" class="banner-img">
+      </div>
+      <!-- Slide 2 - 12x -->
+      <div class="carousel-slide absolute inset-0 flex items-center opacity-0 bg-black">
+        <img src="assets/banner-12x.png" alt="12x no cartão" class="banner-img">
+      </div>
+      <!-- Slide 3 - Troca de Tela -->
+      <div class="carousel-slide absolute inset-0 flex items-center opacity-0 bg-black relative">
+        <img src="assets/banner-troca-tela.jpg" alt="Troca de Tela" class="banner-img">
+        <div class="absolute inset-0 flex flex-col items-center justify-center text-white text-center px-6 z-10">
+          <p class="text-5xl md:text-6xl font-bold overlay-text">Troca de tela</p>
+          <p class="text-4xl md:text-5xl font-bold mt-3 overlay-text">em até 60 minutos</p>
+          <p class="text-2xl md:text-3xl mt-10 font-semibold overlay-text">Garantia de 90 dias</p>
+        </div>
+      </div>
+    </div>
+
+    <button onclick="prevSlide()" class="absolute left-6 top-1/2 -translate-y-1/2 bg-white/30 hover:bg-white/60 text-white p-5 rounded-full backdrop-blur-md transition z-20">
+      <i class="fa-solid fa-chevron-left text-3xl"></i>
+    </button>
+    <button onclick="nextSlide()" class="absolute right-6 top-1/2 -translate-y-1/2 bg-white/30 hover:bg-white/60 text-white p-5 rounded-full backdrop-blur-md transition z-20">
+      <i class="fa-solid fa-chevron-right text-3xl"></i>
+    </button>
+
+    <div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex gap-4 z-20">
+      <button onclick="goToSlide(0)" class="dot w-4 h-4 rounded-full bg-white"></button>
+      <button onclick="goToSlide(1)" class="dot w-4 h-4 rounded-full bg-white/50"></button>
+      <button onclick="goToSlide(2)" class="dot w-4 h-4 rounded-full bg-white/50"></button>
+    </div>
+  </section>
+
+  <!-- DESTAQUES IPHONES -->
+  <section id="produtos" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-4xl font-bold text-center mb-4 text-[#0033cc] animate-on-scroll">Destaques da Dr Celulares</h2>
+      <p class="text-center text-gray-600 mb-12 animate-on-scroll">iPhones com garantia e melhor preço da região</p>
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-8">
+
+        <!-- iPhone 15 Pro -->
+        <div class="product-card animate-on-scroll bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100 flex flex-col">
+          <div class="h-64 bg-gray-100 flex items-center justify-center p-4">
+            <img src="assets/iphone-15-pro.png" alt="iPhone 15 Pro" class="w-full h-full object-contain">
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <div class="flex-1">
+              <p class="text-red-600 text-sm font-bold">MAIS VENDIDO</p>
+              <h3 class="font-semibold text-xl mt-1">iPhone 15 Pro</h3>
+              <p class="text-gray-500">128GB • Titânio</p>
+              <p class="text-3xl font-bold mt-4 text-[#0033cc]">R$ 4.299</p>
+            </div>
+            <button class="mt-6 w-full bg-[#0033cc] text-white py-3.5 rounded-2xl font-semibold hover:bg-[#002299] transition">
+              Comprar Agora
+            </button>
+          </div>
+        </div>
+
+        <!-- iPhone 16 Pro Max -->
+        <div class="product-card animate-on-scroll bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100 flex flex-col">
+          <div class="h-64 bg-gray-100 flex items-center justify-center p-4">
+            <img src="assets/iphone-16-pro-max.png" alt="iPhone 16 Pro Max" class="w-full h-full object-contain">
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <div class="flex-1">
+              <h3 class="font-semibold text-xl mt-1">iPhone 16 Pro Max</h3>
+              <p class="text-gray-500">256GB • Desert Titanium</p>
+              <p class="text-3xl font-bold mt-4 text-[#0033cc]">R$ 7.999</p>
+            </div>
+            <button class="mt-6 w-full bg-[#0033cc] text-white py-3.5 rounded-2xl font-semibold hover:bg-[#002299] transition">
+              Comprar Agora
+            </button>
+          </div>
+        </div>
+
+        <!-- iPhone 17 -->
+        <div class="product-card animate-on-scroll bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100 flex flex-col">
+          <div class="h-64 bg-gray-100 flex items-center justify-center p-4">
+            <img src="assets/iphone-17.png" alt="iPhone 17" class="w-full h-full object-contain">
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <div class="flex-1">
+              <h3 class="font-semibold text-xl mt-1">iPhone 17</h3>
+              <p class="text-gray-500">128GB • Novo</p>
+              <p class="text-3xl font-bold mt-4 text-[#0033cc]">R$ 5.499</p>
+            </div>
+            <button class="mt-6 w-full bg-[#0033cc] text-white py-3.5 rounded-2xl font-semibold hover:bg-[#002299] transition">
+              Comprar Agora
+            </button>
+          </div>
+        </div>
+
+        <!-- iPhone 17 Pro Max -->
+        <div class="product-card animate-on-scroll bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100 flex flex-col">
+          <div class="h-64 bg-gray-100 flex items-center justify-center p-4">
+            <img src="assets/iphone-17-pro-max.png" alt="iPhone 17 Pro Max" class="w-full h-full object-contain">
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <div class="flex-1">
+              <h3 class="font-semibold text-xl mt-1">iPhone 17 Pro Max</h3>
+              <p class="text-gray-500">512GB • Titanium</p>
+              <p class="text-3xl font-bold mt-4 text-[#0033cc]">R$ 9.299</p>
+            </div>
+            <button class="mt-6 w-full bg-[#0033cc] text-white py-3.5 rounded-2xl font-semibold hover:bg-[#002299] transition">
+              Comprar Agora
+            </button>
+          </div>
+        </div>
+
+        <!-- iPhone 17e -->
+        <div class="product-card animate-on-scroll bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100 flex flex-col">
+          <div class="h-64 bg-gray-100 flex items-center justify-center p-4">
+            <img src="assets/iphone-17e.png" alt="iPhone 17e" class="w-full h-full object-contain">
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <div class="flex-1">
+              <h3 class="font-semibold text-xl mt-1">iPhone 17e</h3>
+              <p class="text-gray-500">128GB • Versão Econômica</p>
+              <p class="text-3xl font-bold mt-4 text-[#0033cc]">R$ 3.899</p>
+            </div>
+            <button class="mt-6 w-full bg-[#0033cc] text-white py-3.5 rounded-2xl font-semibold hover:bg-[#002299] transition">
+              Comprar Agora
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#0033cc] text-white py-12">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      <div class="flex justify-center items-center gap-3 mb-6">
+        <img src="assets/logo.png" alt="Dr Celulares" class="w-12 h-12 object-contain">
+        <p class="text-3xl font-bold">Dr Celulares</p>
+      </div>
+      <p class="text-lg">📍 Sousa - PB</p>
+      <p class="mt-2">Atendimento Rápido • Garantia Real</p>
+      <p class="mt-8 text-sm text-blue-200">© 2026 Dr Celulares - Todos os direitos reservados</p>
+    </div>
+  </footer>
+
+  <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.carousel-slide');
+    const dots = document.querySelectorAll('.dot');
+
+    function showSlide(n) {
+      slides.forEach(slide => slide.style.opacity = '0');
+      dots.forEach(dot => dot.classList.add('bg-white/50'));
+      dots.forEach(dot => dot.classList.remove('bg-white'));
+      slides[n].style.opacity = '1';
+      dots[n].classList.add('bg-white');
+    }
+
+    function nextSlide() { currentSlide = (currentSlide + 1) % slides.length; showSlide(currentSlide); }
+    function prevSlide() { currentSlide = (currentSlide - 1 + slides.length) % slides.length; showSlide(currentSlide); }
+    function goToSlide(n) { currentSlide = n; showSlide(currentSlide); }
+
+    setInterval(() => nextSlide(), 5000);
+    showSlide(0);
+
+    // Animações ao rolar
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
